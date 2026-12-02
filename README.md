@@ -57,6 +57,25 @@ npm run build
 npm run check:ui -- Q01
 ```
 
+进入 Q02 时，从 Q01 的最终提交建立任务分支，再修改启动说明并提交：
+
+```sh
+git switch feat/q01-requirements-baseline
+git switch -c feat/q02-github-delivery
+```
+
+完成 Q02 的独立函数、反例和 `learning/Q02/` 记录后，运行：
+
+```sh
+npm run check:task -- Q02
+npm test
+npm run test:learner
+npm run typecheck
+npm run build
+```
+
+检查通过后先审阅 `git diff` 和 `git diff --cached`，再提交并推送分支。发起 PR 时在说明中写明上一项最终提交、本次新增改动和各次检查结果，使分支、完整 SHA 与 Checks 页面能够相互核对。
+
 ## 参考资料
 
 - [训练与验收要求](course/规范/训练方式.md)
