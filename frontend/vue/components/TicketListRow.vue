@@ -4,6 +4,7 @@ import StatusTag from './StatusTag.vue';
 defineProps<{
   id: string;
   title: string;
+  fullTitle?: string;
   status: string;
   assignee: string;
   updatedAt: string;
@@ -19,6 +20,7 @@ defineEmits<{ open: [] }>();
       <button
         type="button"
         class="ticket-row__title"
+        :title="fullTitle ?? title"
         :aria-label="`查看工单 ${id}`"
         @click="$emit('open')"
       >
