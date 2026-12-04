@@ -34,7 +34,7 @@ test('按 Unicode 码点计数，不把代理对拆成两半', () => {
   const card = toCard(ticket({ title }));
   assert.equal(card.title, '😀'.repeat(21) + '…');
   assert.equal(Array.from(card.title).length, 22);
-  assert.ok(!card.title.includes('�'));
+  assert.ok(!card.title.includes(String.fromCodePoint(0xfffd)));
   assert.equal(card.fullTitle, title);
 });
 
