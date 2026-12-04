@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-04T07:44:49.955Z",
+  "checkedAt": "2026-12-04T07:48:27.345Z",
   "viewportResults": [
     {
       "width": 320,
@@ -699,6 +699,16 @@
     ],
     "withinViewport": true,
     "noOverlap": true
+  },
+  "missingStates": {
+    "missingId": {
+      "heading": "工单详情",
+      "text": "缺少工单编号请从列表选择一条工单，或使用带编号的链接打开。 返回列表"
+    },
+    "missingTicket": {
+      "heading": "工单详情",
+      "text": "未找到工单 TCK-9999这条记录不存在，可能已经归档或链接有误。 返回列表"
+    }
   },
   "form": {
     "formEmpty": {

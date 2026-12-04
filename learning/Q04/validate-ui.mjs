@@ -315,6 +315,26 @@ const mobileActions = await page.evaluate(() => {
 });
 await page.screenshot({ path: `${shots}/390-detail-actions.png` });
 
+await page.goto(`${base}?view=detail`);
+await page.getByText('缺少工单编号').waitFor();
+const missingId = await page.evaluate(() => ({
+  heading: [...document.querySelectorAll('h1')]
+    .find((element) => element.getBoundingClientRect().height > 0)
+    ?.textContent?.trim(),
+  text: document.querySelector('.state-panel')?.textContent?.trim(),
+}));
+await page.screenshot({ path: `${shots}/390-detail-missing-id.png` });
+
+await page.goto(`${base}?view=detail&id=TCK-9999`);
+await page.getByText('未找到工单 TCK-9999').waitFor();
+const missingTicket = await page.evaluate(() => ({
+  heading: [...document.querySelectorAll('h1')]
+    .find((element) => element.getBoundingClientRect().height > 0)
+    ?.textContent?.trim(),
+  text: document.querySelector('.state-panel')?.textContent?.trim(),
+}));
+await page.screenshot({ path: `${shots}/390-detail-not-found.png` });
+
 await page.goto(`${base}?view=form`);
 await page.locator('[data-testid="ticket-submit"]').waitFor();
 await page.locator('[data-testid="ticket-submit"]').click();
@@ -339,6 +359,7 @@ const formEmpty = await page.evaluate(() => {
   };
 });
 await page.screenshot({ path: `${shots}/390-form-errors.png` });
+await fullShot(`${shots}/390-form-errors-full.png`);
 
 await page.locator('[data-testid="ticket-title-input"]').fill('标题'.repeat(31));
 await page
@@ -506,6 +527,7 @@ const report = {
   },
   sorting: { deepLinkSorted, sortedList, sortedDetailId },
   mobileActions,
+  missingStates: { missingId, missingTicket },
   form: { formEmpty, formTooLong, formFailed, formBusy, formSuccess },
   keyboardFocus,
   keyboardOpened,
@@ -537,6 +559,7 @@ lines.push(`筛选与分页：${JSON.stringify(report.listFilters)}`);
 lines.push(`长内容：${JSON.stringify(report.longContent)}`);
 lines.push(`排序定位：${JSON.stringify(report.sorting)}`);
 lines.push(`手机底部操作：${JSON.stringify(mobileActions)}`);
+lines.push(`缺失状态：${JSON.stringify(report.missingStates)}`);
 lines.push(`表单：${JSON.stringify(report.form)}`);
 lines.push(`键盘：${JSON.stringify(keyboardFocus)}，Enter 打开详情=${keyboardOpened}`);
 lines.push(`弹窗：${JSON.stringify(report.dialog)}`);
